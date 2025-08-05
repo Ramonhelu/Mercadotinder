@@ -1,0 +1,154 @@
+.swipe-view-container {
+  width: 100%;
+  height: 100%;
+  background-color: var(--color-fondo);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+}
+
+.go-back-button {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  background-color: rgba(255, 255, 255, 0.9);
+  border: none;
+  border-radius: 20px;
+  padding: 8px 15px;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  color: var(--color-primario);
+  cursor: pointer;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.card-container {
+  width: 100%;
+  flex-grow: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.swipe {
+  position: absolute;
+}
+
+.card {
+  position: relative;
+  width: 90vw;
+  max-width: 400px;
+  height: 65vh;
+  max-height: 550px;
+  border-radius: 20px;
+  background-size: cover;
+  background-position: center;
+  box-shadow: 0px 10px 30px 0px rgba(0, 0, 0, 0.15);
+  color: white;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.card-info {
+  padding: 20px;
+  box-sizing: border-box;
+  background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+}
+
+.card-info h3 { margin: 0 0 5px 0; font-size: 1.6rem; }
+
+.price-container { display: flex; align-items: baseline; gap: 10px; }
+.price, .sale-price { font-size: 1.2rem; font-weight: 700; margin: 0; }
+.original-price { font-size: 1rem; text-decoration: line-through; opacity: 0.7; margin: 0; }
+.sale-price { color: #2ecc71; /* Verde brillante para ofertas */ }
+
+.sale-badge {
+  position: absolute;
+  top: 20px;                 /* Más arriba para que esté en el recuadro blanco */
+  left: -50px;               /* Más hacia afuera para que cruce bien la esquina */
+  background: linear-gradient(45deg, #ff4d4d, #e60000); /* Rojo degradado llamativo */
+  color: white;
+  padding: 10px 80px;        /* Más ancho para que la palabra "OFERTA" luzca grande */
+  font-weight: 900;
+  font-size: 1.2rem;
+  transform: rotate(-45deg);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+  border-radius: 4px;
+  z-index: 15;
+  letter-spacing: 1px;
+  animation: bounceIn 0.6s ease-out;
+}
+
+/* Animación de entrada */
+@keyframes bounceIn {
+  0% { opacity: 0; transform: rotate(-45deg) translateY(-30px); }
+  60% { opacity: 1; transform: rotate(-45deg) translateY(10px); }
+  100% { transform: rotate(-45deg) translateY(0); }
+}
+
+
+.card-actions-overlay {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+.like-counter, .share-button {
+  background: linear-gradient(45deg, #ff4d4d, #e60000); /* Rojo degradado llamativo */
+  backdrop-filter: blur(5px);
+  color: white;
+  border-radius: 20px;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+}
+
+.no-more-cards {
+  color: var(--color-primario);
+  text-align: center;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+.no-more-cards h2 { font-size: 1.8rem; margin-bottom: 10px; }
+.no-more-cards p { font-size: 1.1rem; opacity: 0.7; }
+.end-of-deck-actions { display: flex; flex-direction: column; gap: 15px; margin-top: 25px; width: 100%; max-width: 300px; }
+.go-back-button-centered { background: var(--gradiente-acento); color: white; border: none; padding: 12px 25px; border-radius: 50px; font-family: 'Poppins', sans-serif; font-weight: 600; cursor: pointer; box-shadow: 0 4px 15px rgba(0,0,0,0.15); transition: transform 0.2s ease; }
+.go-back-button-centered:hover { transform: scale(1.05); }
+.reset-button { background: transparent; border: 2px solid var(--color-primario); color: var(--color-primario); opacity: 0.8; padding: 12px 25px; border-radius: 50px; font-family: 'Poppins', sans-serif; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: all 0.2s ease; }
+.reset-button:hover { opacity: 1; background-color: rgba(0,0,0,0.05); }
+
+.swipe-actions { display: flex; justify-content: center; align-items: center; gap: 20px; padding: 20px 0 30px 0; flex-shrink: 0; }
+.swipe-actions .action-button { display: flex; align-items: center; justify-content: center; background-color: #fff; border-radius: 50%; border: 1px solid #f0f0f0; box-shadow: 0px 5px 20px rgba(0, 0, 0, 0.1); cursor: pointer; transition: transform 0.2s ease, box-shadow 0.2s ease; }
+.swipe-actions .action-button:hover { transform: scale(1.1); box-shadow: 0px 8px 25px rgba(0, 0, 0, 0.15); }
+.swipe-actions .action-button:disabled { opacity: 0.4; cursor: not-allowed; transform: scale(1); background-color: #f5f5f5; box-shadow: none; }
+.swipe-actions .undo { width: 80px; height: 55px; color: #161006; }
+.swipe-actions .undo svg { font-size: 24px; }
+.swipe-actions .dislike, .swipe-actions .like { width: 75px; height: 75px; }
+.swipe-actions .dislike { color: #e74c3c; }
+.swipe-actions .like { color: #2ecc71; }
+.swipe-actions .dislike svg, .swipe-actions .like svg { font-size: 40px; }
+.swipe-actions .superlike { width: 65px; height: 65px; color: #f6fa05; background: linear-gradient(45deg, #3498db, #9b59b6); border: none; }
+.swipe-actions .superlike svg { font-size: 30px; }
+
+.swipe-up-indicator { position: absolute; bottom: 130px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 5px; color: white; background-color: rgba(0, 0, 0, 0.4); padding: 8px 15px; border-radius: 20px; z-index: 10; font-size: 0.8rem; font-weight: 500; text-shadow: 1px 1px 2px rgba(0,0,0,0.3); pointer-events: none; animation: bounce 2s infinite; }
+@keyframes bounce { 0%, 20%, 50%, 80%, 100% { transform: translate(-50%, 0); } 40% { transform: translate(-50%, -10px); } 60% { transform: translate(-50%, -5px); } }

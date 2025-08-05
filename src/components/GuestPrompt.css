@@ -1,0 +1,47 @@
+.guest-prompt-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  flex-grow: 1; /* Ocupa el espacio vertical disponible */
+  padding: 30px;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.guest-prompt-icon {
+  font-size: 5rem;
+  color: #ccc;
+  margin-bottom: 20px;
+}
+
+.guest-prompt-container h2 {
+  font-size: 1.8rem;
+  color: var(--color-primario);
+}
+
+.guest-prompt-container p {
+  color: #555;
+  max-width: 350px;
+  margin-bottom: 30px;
+  line-height: 1.6;
+}
+
+.guest-prompt-button {
+  width: 100%;
+  max-width: 350px;
+  padding: 15px;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: none;
+  background: var(--gradiente-acento);
+  color: white;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}

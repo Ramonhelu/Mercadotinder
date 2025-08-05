@@ -1,0 +1,60 @@
+.order-history-container {
+  padding: 20px;
+}
+
+.order-history-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+.order-history-header .back-button {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: var(--color-primario);
+}
+.order-history-header h1 {
+  font-size: 1.8rem;
+  margin: 0;
+  color: var(--color-primario);
+}
+
+.orders-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.order-card {
+  background: white;
+  border-radius: 12px;
+  padding: 15px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+.order-card:hover {
+  transform: scale(1.02);
+}
+
+.order-id { font-weight: 600; margin: 0 0 5px 0; }
+.order-date, .order-items { font-size: 0.9rem; color: #777; margin: 0; }
+
+.order-summary { text-align: right; }
+.order-total { font-size: 1.1rem; font-weight: bold; margin: 0 0 5px 0; color: var(--color-primario); }
+.order-status { font-size: 0.8rem; font-weight: 600; padding: 4px 8px; border-radius: 5px; color: white; }
+.order-status.entregado { background-color: #2ecc71; }
+.order-status.cancelado { background-color: #e74c3c; }
+
+.empty-orders {
+  text-align: center;
+  padding: 50px;
+  color: #aaa;
+  font-size: 2rem;
+}
+.empty-orders p { font-size: 1rem; color: #777; margin-top: 15px; }

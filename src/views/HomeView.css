@@ -1,0 +1,107 @@
+/* --- Contenedor Principal --- */
+.home-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  text-align: center;
+  padding: 20px;
+  box-sizing: border-box;
+  background-color: var(--color-fondo);
+  
+  /* --- CLAVES PARA LA ANIMACIÓN DE FONDO --- */
+  position: relative; /* Necesario para posicionar los hijos absolutos */
+  overflow: hidden; /* Oculta los items cuando se salen de la pantalla */
+}
+
+/* --- Contenedor de la Animación (el lienzo) --- */
+.background-animation {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0; /* Se asegura que esté detrás del contenido */
+}
+
+/* --- Estilo de cada item que cae --- */
+.falling-item {
+  position: absolute;
+  top: -150px; /* Empieza fuera de la pantalla, arriba */
+  width: 120px;
+  height: 120px;
+  background-size: cover;
+  background-position: center;
+  border-radius: 20px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  
+  /* Asignamos la animación que definiremos abajo */
+  animation-name: fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+/* --- Definición de la Animación "fall" --- */
+@keyframes fall {
+  from {
+    /* Estado inicial: arriba, sin rotación */
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  to {
+    /* Estado final: muy por debajo de la pantalla, con rotación */
+    transform: translateY(120vh) rotate(360deg);
+    opacity: 0; /* Se desvanece al final */
+  }
+}
+
+/* --- Contenido Principal --- */
+.home-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  
+  /* --- CLAVE PARA ESTAR SOBRE LA ANIMACIÓN --- */
+  position: relative;
+  z-index: 1; 
+  
+  /* Añadimos un fondo sutil para mejorar la legibilidad del texto sobre la animación */
+  background-color: rgba(248, 249, 250, 0.7); /* Mismo color de fondo pero semitransparente */
+  padding: 40px;
+  border-radius: 20px;
+  backdrop-filter: blur(5px); /* Efecto de desenfoque del fondo (¡se ve genial!) */
+}
+
+.home-logo {
+  max-width: 300px;
+  width: 299%;
+  margin-bottom: 24px;
+}
+
+.home-tagline {
+  font-size: 1.2rem;
+  font-weight: 500;
+  margin: 0 0 40px 0;
+  color: var(--color-primario);
+  opacity: 0.9;
+}
+
+.start-button {
+  padding: 15px 30px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: white;
+  background: var(--gradiente-acento);
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.start-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+}

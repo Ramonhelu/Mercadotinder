@@ -1,0 +1,112 @@
+.discover-container {
+  padding: 20px;
+}
+
+.discover-title {
+  font-size: 2rem;
+  color: var(--color-primario);
+  margin: 0;
+}
+
+.discover-subtitle {
+  font-size: 1rem;
+  color: var(--color-primario);
+  opacity: 0.7;
+  margin-top: 5px;
+  margin-bottom: 25px;
+}
+
+/* --- ESTILOS PARA LOS NUEVOS BANNERS --- */
+
+/* Banner Principal "Para Ti" */
+.para-ti-banner {
+  width: 100%;
+  height: 120px;
+  background: var(--gradiente-acento);
+  border-radius: 15px;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+  margin-bottom: 25px;
+}
+.para-ti-banner:hover {
+  transform: scale(1.02);
+}
+.para-ti-icon { font-size: 1.8rem; margin-bottom: 8px; }
+.para-ti-banner h3 { font-size: 1.5rem; margin: 0; }
+.para-ti-banner p { margin: 5px 0 0 0; opacity: 0.8; font-size: 0.9rem; }
+
+/* Contenedores de Accesos Directos */
+.shortcuts-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.shortcut-card {
+  border-radius: 15px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  cursor: pointer;
+  color: white;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.shortcut-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+.shortcut-icon { font-size: 2rem; }
+.shortcut-text h4 { margin: 0 0 4px 0; font-size: 1rem; font-weight: 600; }
+.shortcut-text p { margin: 0; font-size: 0.8rem; opacity: 0.8; }
+
+/* Colores llamativos para los accesos directos */
+.shortcut-card.favorites { background: linear-gradient(45deg, #FF4D6D, #FF8A8A); }
+.shortcut-card.superlikes { background: linear-gradient(45deg, #FFC107, #FFD54F); }
+
+
+/* Lista de Categorías */
+.category-list {
+  display: grid;
+  gap: 15px;
+}
+
+.category-banner {
+  position: relative;
+  width: 100%;
+  height: 140px;
+  border-radius: 15px;
+  overflow: hidden;
+  cursor: pointer;
+  background-size: cover;
+  background-position: center;
+  color: white;
+  display: flex;
+  align-items: flex-end;
+  transition: transform 0.3s ease;
+}
+.category-banner:hover {
+  transform: scale(1.02);
+}
+.card-overlay {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to top, rgba(0,0,0,0.8) 10%, transparent 90%);
+  padding: 20px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-end;
+}
+.card-overlay h3 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+}

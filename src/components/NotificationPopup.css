@@ -1,0 +1,32 @@
+.notification-popup {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: rgba(0, 0, 0, 0.85);
+  color: white;
+  padding: 20px 30px;
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  z-index: 1000;
+  font-size: 1.1rem;
+  font-weight: 500;
+  min-width: 250px;
+  justify-content: center;
+  animation: fadeInOut 1.5s ease-in-out forwards;
+}
+
+.popup-icon {
+  font-size: 1.8rem; /* Un poco más grande */
+  display: flex; /* Asegura buena alineación del icono */
+  align-items: center;
+}
+
+@keyframes fadeInOut {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.8); }
+  20% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  80% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(0.8); }
+}

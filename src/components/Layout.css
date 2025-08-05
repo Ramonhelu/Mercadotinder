@@ -1,0 +1,13 @@
+.layout-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100vw;
+  background-color: var(--color-fondo);
+}
+
+.layout-content {
+  flex-grow: 1;
+  overflow-y: auto; /* Permite scroll en el contenido */
+  padding-bottom: 80px; /* Espacio para el footer */
+}

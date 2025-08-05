@@ -1,0 +1,27 @@
+.match-animation-container {
+  position: fixed; /* Se superpone a todo */
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000; /* Asegura que esté por encima de todo lo demás */
+  pointer-events: none; /* ¡MUY IMPORTANTE! Permite hacer clic a través de la animación */
+}
+
+.match-icon {
+  font-size: 150px; /* Tamaño grande y llamativo */
+  color: white;
+  text-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+  opacity: 0.8; /* Ligeramente transparente */
+}
+
+.match-icon.like {
+  color: #e74c3c; /* Rojo de "Like" */
+}
+
+.match-icon.superlike {
+  color: #f1c40f; /* Amarillo de "Super Like" */
+}
